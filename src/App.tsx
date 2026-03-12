@@ -30,9 +30,6 @@ type QuoteForm = {
   shipping: number;
 };
 
-const characterImage =
-  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80";
-
 const navPages: Array<{
   key: PageKey;
   label: string;
@@ -240,8 +237,38 @@ function PatternBackground({ dark = false }: { dark?: boolean }) {
   return (
     <div className={dark ? "pattern pattern-dark" : "pattern"}>
       <div className="pattern-grid" />
+      <div className="pattern-orbit" />
       <div className="pattern-glow pattern-glow-a" />
       <div className="pattern-glow pattern-glow-b" />
+    </div>
+  );
+}
+
+function MoonVisual({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={compact ? "moon-visual moon-visual-compact" : "moon-visual"}>
+      <div className="moon-disc" />
+      <div className="moon-ring moon-ring-a" />
+      <div className="moon-ring moon-ring-b" />
+      <div className="moon-ribbon moon-ribbon-a" />
+      <div className="moon-ribbon moon-ribbon-b" />
+      <span className="moon-spark moon-spark-sm moon-spark-1" />
+      <span className="moon-spark moon-spark-md moon-spark-2" />
+      <span className="moon-spark moon-spark-xs moon-spark-3" />
+      <span className="moon-spark moon-spark-sm moon-spark-4" />
+      <span className="moon-spark moon-spark-md moon-spark-5" />
+      <span className="moon-spark moon-spark-xs moon-spark-6" />
+      <div className="moon-silhouette">
+        <div className="moon-head" />
+        <div className="moon-hair" />
+        <div className="moon-body" />
+        <div className="moon-sleeve moon-sleeve-left" />
+        <div className="moon-sleeve moon-sleeve-right" />
+      </div>
+      <div className="moon-badge">
+        <span>MOONLIGHT</span>
+        <strong>Special Site</strong>
+      </div>
     </div>
   );
 }
@@ -312,10 +339,10 @@ function MenuOverlay({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <img src={characterImage} alt="主視覺人物" />
+                <MoonVisual compact />
                 <div className="menu-profile-pill">
                   <span>PROFILE</span>
-                  <strong>數學背景 / 視覺重構 / 流程設計</strong>
+                  <strong>月夜特設站 / 日系視覺 / 流程重構</strong>
                 </div>
               </motion.div>
 
@@ -353,7 +380,7 @@ function MenuOverlay({
 
             <div className="ticker">
               <span className="ticker-pill">HOT NEWS</span>
-              <p>網站已補齊完整內容區塊、互動估價與查單展示，可直接部署到 GitHub Pages。</p>
+              <p>整站主題已改為月夜特設站語言，主視覺、背景紋理、粒子與頁面節奏都朝官方活動站風格調整。</p>
             </div>
           </div>
         </motion.div>
@@ -374,13 +401,13 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
             transition={{ duration: 0.7 }}
           >
             <Badge>Personal project showcase</Badge>
-            <p className="eyebrow section-space">PORTFOLIO / SPECIAL SITE / WEB EXPERIENCE</p>
+            <p className="eyebrow section-space">MOONLIGHT / SPECIAL SITE / WEB EXPERIENCE</p>
             <h1 className="hero-title">
               林景堯的
-              <span>個人品牌網站</span>
+              <span>月夜特設站</span>
             </h1>
             <p className="hero-copy">
-              這個首頁不只放作品，而是把你的專題、網站重構能力與代購流程設計整合成一個完整入口。訪客可以先理解你是誰，再一路被帶進作品與代購專案。
+              這次把首頁改成更接近日系官方活動站的氛圍，用月輪、柔光、直排導覽與漂浮粒子，讓你的作品入口不只是展示頁，而像一個有主題敘事的特設網站。
             </p>
             <div className="button-row">
               <Button onClick={() => onNavigate("projects")}>
@@ -418,14 +445,14 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
             className="hero-card"
           >
             <div className="hero-card-bg" />
-            <div className="hero-name-wall">EASON LIN</div>
-            <img src={characterImage} alt="主視覺照片" className="hero-image" />
+            <div className="hero-name-wall">MOONLIGHT MODE</div>
+            <MoonVisual />
             <div className="hero-card-copy">
-              <p className="eyebrow">PROJECT PROFILE</p>
-              <h2>把功能網站做得更像品牌體驗</h2>
+              <p className="eyebrow">SPECIAL SITE PROFILE</p>
+              <h2>把個人作品頁做成月夜主題的官方特設站</h2>
             </div>
             <div className="hero-vertical-nav">
-              {["個人介紹", "作品整理", "代購流程", "聯絡方式"].map((item) => (
+              {["月夜首頁", "作品整理", "代購導覽", "聯絡方式"].map((item) => (
                 <div key={item} style={verticalMenuStyle}>
                   {item}
                 </div>
@@ -433,7 +460,7 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
             </div>
             <div className="hero-bottom-pill">
               <span>PROFILE</span>
-              <p>數學系學生，擅長整理流程與資訊架構，將功能頁重做成更清楚的前台網站。</p>
+              <p>用特設站式的視覺語言，把數學背景、專題整理與代購流程網站結合成同一個品牌入口。</p>
               <button onClick={() => onNavigate("about")}>
                 MORE
                 <ChevronRight size={16} />
@@ -576,13 +603,13 @@ function ProxyPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
             transition={{ duration: 0.7 }}
           >
             <Badge dark>Proxy purchase frontend</Badge>
-            <p className="eyebrow eyebrow-dark section-space">ORDER-FIRST / TRACKABLE FLOW / SPECIAL SITE</p>
+            <p className="eyebrow eyebrow-dark section-space">LUNAR ORDER FLOW / TRACKABLE / SPECIAL SITE</p>
             <h1 className="hero-title hero-title-dark">
-              我的
+              月夜主題的
               <span>代購網站</span>
             </h1>
             <p className="hero-copy hero-copy-dark">
-              這頁把代購功能完整化成前台網站。訪客不只是看到漂亮畫面，而是可以試算費用、理解流程、輸入單號查詢進度，感受到整個服務模型。
+              代購頁也一起換成同一套月夜世界觀，不只是黑底科技面板，而是更像官方特設站中的功能章節，讓估價、查單與流程介紹都留在同一個主題裡。
             </p>
             <div className="button-row">
               <Button dark>
