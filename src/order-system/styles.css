@@ -1,0 +1,806 @@
+.order-portal {
+  position: relative;
+  color: rgba(255, 248, 241, 0.94);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.1), transparent 18%),
+    radial-gradient(circle at 12% 14%, rgba(116, 216, 240, 0.18), transparent 18%),
+    radial-gradient(circle at 82% 10%, rgba(246, 168, 187, 0.16), transparent 18%),
+    linear-gradient(180deg, rgba(18, 18, 33, 0.92), rgba(10, 10, 20, 0.98));
+}
+
+.order-hero {
+  padding: 2rem;
+}
+
+.order-auth-shell,
+.order-banner,
+.order-topbar,
+.order-surface,
+.order-product-card,
+.order-blind-card,
+.order-order-card,
+.order-campaign-card,
+.order-place-card,
+.order-metric-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+
+.order-auth-shell {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  min-height: 38rem;
+}
+
+.order-auth-copy,
+.order-auth-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: 2rem;
+}
+
+.order-auth-copy {
+  background:
+    radial-gradient(circle at 66% 28%, rgba(255, 255, 255, 0.08), transparent 18%),
+    radial-gradient(circle at 32% 20%, rgba(116, 216, 240, 0.18), transparent 22%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015) 60%);
+}
+
+.order-auth-copy::after {
+  content: "";
+  position: absolute;
+  right: -2rem;
+  top: 2rem;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(222, 199, 157, 0.18);
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.54), rgba(116, 216, 240, 0.08) 48%, transparent 68%);
+  opacity: 0.85;
+  animation: order-float 7.5s ease-in-out infinite;
+}
+
+.order-auth-copy h2,
+.order-topbar h2,
+.order-banner h3,
+.order-section-head h3,
+.order-auth-card h3 {
+  margin: 0.9rem 0 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti TC", serif;
+  line-height: 1.08;
+}
+
+.order-auth-copy h2 {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  max-width: 11ch;
+}
+
+.order-auth-copy p,
+.order-auth-card h3 + p,
+.order-topbar-copy,
+.order-banner p,
+.order-section-head p,
+.order-product-copy p,
+.order-note-card li,
+.order-note {
+  color: rgba(255, 247, 239, 0.68);
+}
+
+.order-auth-copy > p {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.order-auth-metrics,
+.order-metric-grid,
+.order-campaign-grid,
+.order-product-grid,
+.order-blind-grid,
+.order-actions-grid,
+.order-admin-grid,
+.order-settings-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.order-auth-metrics,
+.order-metric-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.order-auth-metrics {
+  position: relative;
+  z-index: 1;
+  margin-top: 2rem;
+}
+
+.order-auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top, rgba(246, 168, 187, 0.12), transparent 22%),
+    linear-gradient(180deg, rgba(14, 15, 28, 0.86), rgba(9, 10, 20, 0.96));
+}
+
+.order-auth-card h3 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.order-auth-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.order-auth-toggle button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 251, 245, 0.72);
+  letter-spacing: 0.16em;
+}
+
+.order-note {
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.95rem 1rem;
+  font-size: 0.92rem;
+}
+
+.order-overline {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(255, 245, 238, 0.44);
+}
+
+.order-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 1.2rem 1.2rem 0;
+  border-radius: 2rem;
+  padding: 1.6rem 1.7rem;
+}
+
+.order-topbar h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.order-topbar-copy {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+}
+
+.order-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.order-user-pill strong,
+.order-user-pill span {
+  display: block;
+}
+
+.order-user-pill span {
+  color: rgba(255, 247, 239, 0.56);
+  font-size: 0.84rem;
+}
+
+.order-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1.2rem 1.2rem 0;
+}
+
+.order-tab-row-admin {
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.order-nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(255, 249, 243, 0.76);
+  padding: 0.72rem 1rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.order-nav-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(116, 216, 240, 0.28);
+}
+
+.order-nav-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.order-nav-button-active {
+  border-color: rgba(116, 216, 240, 0.36);
+  background:
+    linear-gradient(135deg, rgba(116, 216, 240, 0.18), rgba(246, 168, 187, 0.12));
+  color: white;
+}
+
+.order-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(116, 216, 240, 0.24);
+  background: rgba(116, 216, 240, 0.1);
+  color: #e7fdff;
+  padding: 0.72rem 1rem;
+}
+
+.order-feedback-inline {
+  margin: 1rem 1.2rem 0;
+}
+
+.order-content-stack {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.order-banner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1rem;
+  align-items: center;
+  border-radius: 2rem;
+  padding: 1.5rem 1.6rem;
+}
+
+.order-banner h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  max-width: 12ch;
+}
+
+.order-metric-card {
+  border-radius: 1.5rem;
+  padding: 1.15rem;
+}
+
+.order-metric-card p,
+.order-metric-card span {
+  margin: 0;
+}
+
+.order-metric-card p {
+  color: rgba(255, 248, 241, 0.54);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.order-metric-card strong {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti TC", serif;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+}
+
+.order-metric-card span {
+  display: block;
+  margin-top: 0.3rem;
+  color: rgba(255, 248, 241, 0.62);
+}
+
+.order-campaign-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.order-campaign-card,
+.order-surface,
+.order-product-card,
+.order-blind-card,
+.order-order-card,
+.order-place-card {
+  border-radius: 1.8rem;
+}
+
+.order-campaign-card,
+.order-place-card {
+  padding: 1.35rem;
+}
+
+.order-campaign-card h3 {
+  margin: 0.9rem 0 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti TC", serif;
+  font-size: 1.65rem;
+}
+
+.order-surface {
+  padding: 1.35rem;
+}
+
+.order-section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.order-section-head h3 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.order-section-head p {
+  margin: 0.7rem 0 0;
+  max-width: 48rem;
+}
+
+.order-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.order-chip-row,
+.order-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.order-chip,
+.order-chip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.3rem;
+  border-radius: 999px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.order-chip {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 248, 241, 0.8);
+}
+
+.order-chip-button {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 248, 241, 0.72);
+}
+
+.order-chip-button-active {
+  border-color: rgba(116, 216, 240, 0.32);
+  background: rgba(116, 216, 240, 0.14);
+  color: white;
+}
+
+.order-campaign-tools {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.order-product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.order-product-card,
+.order-blind-card {
+  overflow: hidden;
+}
+
+.order-product-image,
+.order-product-fallback {
+  width: 100%;
+  aspect-ratio: 1.18 / 1;
+}
+
+.order-product-image {
+  display: block;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.order-product-fallback {
+  display: grid;
+  place-items: center;
+  gap: 0.65rem;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.14), transparent 24%),
+    linear-gradient(145deg, rgba(116, 216, 240, 0.14), rgba(255, 255, 255, 0.04) 54%, rgba(246, 168, 187, 0.1));
+  color: rgba(255, 249, 243, 0.84);
+}
+
+.order-product-copy {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+}
+
+.order-product-head,
+.order-order-head,
+.order-list-row,
+.order-mini-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.order-product-head h4,
+.order-blind-head h3 {
+  margin: 0.5rem 0 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti TC", serif;
+  font-size: 1.55rem;
+  line-height: 1.08;
+}
+
+.order-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.order-meta-list span,
+.order-mini-note,
+.order-list-main span,
+.order-order-head span,
+.order-mini-row span:last-child {
+  color: rgba(255, 247, 239, 0.6);
+  font-size: 0.9rem;
+}
+
+.order-product-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.order-blind-sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at top, rgba(116, 216, 240, 0.12), transparent 20%),
+    linear-gradient(180deg, rgba(11, 12, 24, 0.92), rgba(9, 9, 18, 0.98));
+  padding: 1.35rem;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.28);
+}
+
+.order-blind-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.order-blind-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.order-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.order-list-row,
+.order-order-card,
+.order-inline-form,
+.order-note-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.order-list-row,
+.order-note-card {
+  border-radius: 1.4rem;
+  padding: 1rem 1.1rem;
+}
+
+.order-list-main {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.order-place-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.order-place-card {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.order-order-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+}
+
+.order-item-stack,
+.order-shipment-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.order-mini-row {
+  border-radius: 1rem;
+  padding: 0.72rem 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.order-actions-grid,
+.order-admin-grid,
+.order-settings-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.order-inline-form {
+  display: grid;
+  gap: 0.85rem;
+  border-radius: 1.5rem;
+  padding: 1rem;
+}
+
+.order-mini-heading {
+  margin: 0;
+  color: rgba(255, 249, 243, 0.82);
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.order-field {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.055);
+  color: white;
+  padding: 0.8rem 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.order-field::placeholder {
+  color: rgba(255, 248, 241, 0.34);
+}
+
+.order-field:focus {
+  border-color: rgba(116, 216, 240, 0.36);
+  box-shadow: 0 0 0 3px rgba(116, 216, 240, 0.1);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.order-field option {
+  color: #151525;
+}
+
+.order-field-compact {
+  min-height: 2.6rem;
+  padding-block: 0.6rem;
+}
+
+.order-checkline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgba(255, 248, 241, 0.74);
+}
+
+.order-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.95rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.order-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.order-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.order-button-dark {
+  background: linear-gradient(135deg, rgba(244, 250, 255, 0.95), rgba(255, 226, 233, 0.88));
+  color: #12121f;
+}
+
+.order-button-outline {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(255, 249, 243, 0.86);
+}
+
+.order-empty-state {
+  display: grid;
+  place-items: center;
+  gap: 0.65rem;
+  min-height: 10rem;
+  border-radius: 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 248, 241, 0.58);
+}
+
+.order-shipment-list {
+  margin-top: 1rem;
+}
+
+.order-table-wrap {
+  overflow-x: auto;
+}
+
+.order-admin-table {
+  width: 100%;
+  min-width: 58rem;
+  border-collapse: collapse;
+}
+
+.order-admin-table th,
+.order-admin-table td {
+  padding: 0.85rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+.order-admin-table th {
+  color: rgba(255, 248, 241, 0.54);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.order-admin-table td strong,
+.order-admin-table td span {
+  display: block;
+}
+
+.order-note-card ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.tone-success {
+  color: #d5ffff;
+  background: rgba(116, 216, 240, 0.12);
+  border-color: rgba(116, 216, 240, 0.22);
+}
+
+.tone-danger {
+  color: #ffe2ea;
+  background: rgba(246, 168, 187, 0.12);
+  border-color: rgba(246, 168, 187, 0.24);
+}
+
+.tone-warning {
+  color: #fff2d8;
+  background: rgba(222, 199, 157, 0.11);
+  border-color: rgba(222, 199, 157, 0.22);
+}
+
+@keyframes order-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .order-auth-shell,
+  .order-banner,
+  .order-campaign-grid,
+  .order-product-grid,
+  .order-blind-grid,
+  .order-place-grid,
+  .order-actions-grid,
+  .order-admin-grid,
+  .order-settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-auth-metrics,
+  .order-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .order-hero,
+  .order-content-stack,
+  .order-topbar,
+  .order-tab-row,
+  .order-feedback-inline {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .order-topbar {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+  }
+
+  .order-topbar,
+  .order-user-pill,
+  .order-section-head,
+  .order-blind-head,
+  .order-list-row,
+  .order-order-head,
+  .order-product-head,
+  .order-mini-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .order-auth-copy,
+  .order-auth-card,
+  .order-surface,
+  .order-blind-sheet {
+    padding: 1.2rem;
+  }
+
+  .order-auth-metrics,
+  .order-metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-admin-table {
+    min-width: 46rem;
+  }
+}
