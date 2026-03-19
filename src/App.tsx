@@ -13,9 +13,8 @@ import Sparkles from "lucide-react/dist/esm/icons/sparkles.js";
 import Stars from "lucide-react/dist/esm/icons/stars.js";
 import UserRound from "lucide-react/dist/esm/icons/user-round.js";
 import X from "lucide-react/dist/esm/icons/x.js";
-import { OrderPortal } from "./order-system/OrderPortal";
 
-type PageKey = "home" | "projects" | "proxy" | "about";
+type PageKey = "home" | "characters" | "story" | "support";
 
 const navPages: Array<{
   key: PageKey;
@@ -24,69 +23,69 @@ const navPages: Array<{
   sub: string;
   icon: React.ElementType;
 }> = [
-  { key: "home", label: "首頁", en: "HOME", sub: "個人品牌入口", icon: Home },
-  { key: "projects", label: "專題作品", en: "PROJECTS", sub: "作品與能力整理", icon: Layers3 },
-  { key: "proxy", label: "喊單網站", en: "ORDER", sub: "角色排單與盲盒系統", icon: ShoppingBag },
-  { key: "about", label: "關於我", en: "ABOUT", sub: "背景與聯絡方式", icon: UserRound },
+  { key: "home", label: "首頁", en: "HOME", sub: "超時空輝耀姬特設入口", icon: Home },
+  { key: "characters", label: "角色介紹", en: "CHARACTERS", sub: "主要角色與印象標籤", icon: UserRound },
+  { key: "story", label: "世界觀", en: "STORY", sub: "時空設定與月夜傳說", icon: Layers3 },
+  { key: "support", label: "應援企劃", en: "SUPPORT", sub: "活動企劃與收藏展示", icon: ShoppingBag },
 ];
 
 const featuredProjects = [
   {
-    title: "個人特設站入口",
-    tag: "PORTAL",
-    desc: "用完整主視覺、導覽節奏與內容切面，把個人首頁做成像品牌專站，不是只有履歷堆疊。",
+    title: "月夜主視覺入口",
+    tag: "ENTRY",
+    desc: "以月輪、流光與直排導覽建立《超時空輝耀姬》的官方特設站第一印象，先讓訪客沉進世界觀。",
   },
   {
-    title: "喊單網站系統化",
-    tag: "ORDER",
-    desc: "把社團喊單的角色固位、盲盒拆分、分批開放與人工確認，整理成有商城外觀的排單網站。",
+    title: "角色與陣營導覽",
+    tag: "CHARA",
+    desc: "把角色魅力、代表色、陣營定位與情感關鍵字整理成一眼好讀的導覽頁，兼具官方介紹與應援感。",
   },
   {
-    title: "資料頁體驗設計",
-    tag: "SYSTEM",
-    desc: "整理報價、匯率、常見問題與流程資訊，讓資訊型網站也有強烈的閱讀節奏。",
+    title: "應援企劃專區",
+    tag: "SUPPORT",
+    desc: "在官方特設站框架中保留粉絲應援、紀念活動、收藏圖輯與特典展示，讓內容更有參與感。",
   },
 ];
 
 const projectCards = [
   {
     no: "01",
-    title: "視覺識別首頁",
-    subtitle: "Visual Landing",
-    desc: "用品牌標語、動態背景與關鍵數字，快速建立『這是有規劃的網站』的第一印象。",
+    title: "八千代",
+    subtitle: "Moon Vanguard",
+    desc: "象徵冷靜與守護的前線角色，像月夜中最先亮起的銀色軌跡，是隊伍中的秩序支點。",
   },
   {
     no: "02",
-    title: "喊單前台流程",
-    subtitle: "Order Portal",
-    desc: "從活動導覽、分類切換、角色子項到購物車與送單，完整重做成前台購買體驗。",
+    title: "乃依",
+    subtitle: "Starlit Whisper",
+    desc: "帶著柔光與敏銳感知的角色，擅長讀懂夜色中的細節，也是最能引起應援情緒的存在。",
   },
   {
     no: "03",
-    title: "固位排單引擎",
-    subtitle: "Queue Engine",
-    desc: "用同一套角色固位規則同時處理可購買判斷、排隊順位與管理員確認，不讓邏輯分裂。",
+    title: "彩葉",
+    subtitle: "Chronicle Pulse",
+    desc: "連結時間流與記憶殘響的觀測者，角色定位偏向紀錄者，適合放進世界觀與時間線頁面核心。",
   },
   {
     no: "04",
-    title: "後台營運工作台",
-    subtitle: "Admin Console",
-    desc: "會員管理、固位配置、活動設定、喊單總表、付款對帳與物流資料集中在同一個後台裡。",
+    title: "輝耀姬",
+    subtitle: "Radiant Core",
+    desc: "作為標題角色，她代表整個企劃的神祕中心與光源，也是首頁與故事頁最重要的敘事焦點。",
   },
 ];
 
 const focusCards = [
   {
-    title: "數學訓練",
-    body: "習慣把模糊需求拆成規則、條件與步驟，適合整理報價、訂單、流程這類結構化內容。",
+    title: "官方特設感",
+    body: "以主視覺、標語、分區敘事與切頁節奏，做出像動畫／遊戲官網的進場感，讓世界觀先說話。",
   },
   {
-    title: "前端設計",
-    body: "重視網站進場感、導覽節奏與資訊密度，會先想使用者進來後第一眼該看到什麼。",
+    title: "角色魅力整理",
+    body: "把角色印象、色彩、語錄、定位與相互關係整理成易讀卡片，兼顧新訪客與粉絲重複瀏覽的需求。",
   },
   {
-    title: "流程系統化",
-    body: "能把下單、付款、追蹤、通知整理成一條清楚動線，讓功能頁不再像雜亂表單。",
+    title: "應援企劃元素",
+    body: "保留紀念企劃、收藏圖輯、特典預告與活動導覽，讓網站不只是設定介紹，也帶有參與與收藏感。",
   },
 ];
 
@@ -172,7 +171,7 @@ function MoonVisual({ compact = false }: { compact?: boolean }) {
 }
 
 function TopBar({ activePage, onOpenMenu }: { activePage: PageKey; onOpenMenu: () => void }) {
-  const dark = activePage === "proxy";
+  const dark = activePage === "support" || activePage === "story";
 
   return (
     <div className={dark ? "topbar topbar-dark" : "topbar"}>
@@ -221,8 +220,8 @@ function MenuOverlay({
           <div className="menu-shell">
             <div className="menu-header">
               <div>
-                <p className="eyebrow">PERSONAL SPECIAL SITE</p>
-                <h2>個人專題展示頁</h2>
+                <p className="eyebrow">OFFICIAL SPECIAL SITE</p>
+                <h2>超時空輝耀姬 特設站</h2>
               </div>
               <button className="menu-close" onClick={onClose}>
                 <X size={18} />
@@ -240,7 +239,7 @@ function MenuOverlay({
                 <MoonVisual compact />
                 <div className="menu-profile-pill">
                   <span>PROFILE</span>
-                  <strong>月夜特設站 / 日系視覺 / 流程重構</strong>
+                  <strong>超時空輝耀姬 / 官方特設 / 應援企劃</strong>
                 </div>
               </motion.div>
 
@@ -278,7 +277,7 @@ function MenuOverlay({
 
             <div className="ticker">
               <span className="ticker-pill">HOT NEWS</span>
-              <p>整站主題已改為月夜特設站語言，主視覺、背景紋理、粒子與頁面節奏都朝官方活動站風格調整。</p>
+              <p>本站已轉為《超時空輝耀姬》主題特設站，主視覺、角色導覽、世界觀與應援企劃內容同步整合。</p>
             </div>
           </div>
         </motion.div>
@@ -298,22 +297,22 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <Badge>Personal project showcase</Badge>
-            <p className="eyebrow section-space">MOONLIGHT / SPECIAL SITE / WEB EXPERIENCE</p>
+            <Badge>Official theme portal</Badge>
+            <p className="eyebrow section-space">CHRONO RADIANCE / SPECIAL SITE / OFFICIAL THEME</p>
             <h1 className="hero-title">
-              林景堯的
+              超時空輝耀姬
               <span>月夜特設站</span>
             </h1>
             <p className="hero-copy">
-              這次把首頁改成更接近日系官方活動站的氛圍，用月輪、柔光、直排導覽與漂浮粒子，讓你的作品入口不只是展示頁，而像一個有主題敘事的特設網站。
+              以月輪、柔光、直排導覽與漂浮粒子重新編排《超時空輝耀姬》的世界入口，讓這裡像一個正式的企劃官網，也保留粉絲應援企劃的收藏感與參與感。
             </p>
             <div className="button-row">
-              <Button onClick={() => onNavigate("projects")}>
-                查看代表專題
+              <Button onClick={() => onNavigate("characters")}>
+                查看角色介紹
                 <ArrowRight size={16} />
               </Button>
-              <Button variant="outline" onClick={() => onNavigate("proxy")}>
-                進入喊單網站
+              <Button variant="outline" onClick={() => onNavigate("support")}>
+                進入應援企劃
               </Button>
               <Button variant="outline" onClick={onOpenMenu}>
                 打開選單
@@ -323,15 +322,15 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
             <div className="hero-metrics">
               <div>
                 <strong>4</strong>
-                <span>核心展示頁</span>
-              </div>
-              <div>
-                <strong>1</strong>
-                <span>喊單網站系統</span>
+                <span>核心主題頁</span>
               </div>
               <div>
                 <strong>5</strong>
-                <span>角色規則主模組</span>
+                <span>主要角色</span>
+              </div>
+              <div>
+                <strong>3</strong>
+                <span>應援企劃模組</span>
               </div>
             </div>
           </motion.div>
@@ -347,19 +346,19 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
             <MoonVisual />
             <div className="hero-card-copy">
               <p className="eyebrow">SPECIAL SITE PROFILE</p>
-              <h2>把個人作品頁做成月夜主題的官方特設站</h2>
+              <h2>把《超時空輝耀姬》整理成兼具官方感與應援感的月夜主題站</h2>
             </div>
             <div className="hero-vertical-nav">
-              {["月夜首頁", "作品整理", "喊單系統", "聯絡方式"].map((item) => (
+              {["月夜首頁", "角色介紹", "世界觀", "應援企劃"].map((item) => (
                 <div key={item} style={verticalMenuStyle}>
                   {item}
                 </div>
               ))}
             </div>
             <div className="hero-bottom-pill">
-              <span>PROFILE</span>
-              <p>用特設站式的視覺語言，把數學背景、專題整理與社團喊單規則網站結合成同一個品牌入口。</p>
-              <button onClick={() => onNavigate("about")}>
+              <span>OFFICIAL SITE</span>
+              <p>用特設站式的視覺語言，將角色資料、時空傳說與應援活動收束成同一個世界入口，讓初次造訪與重複收藏都成立。</p>
+              <button onClick={() => onNavigate("story")}>
                 MORE
                 <ChevronRight size={16} />
               </button>
@@ -370,11 +369,11 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
         <section className="container section-block">
           <div className="section-head">
             <div>
-              <p className="eyebrow">FEATURED PROJECTS</p>
-              <h2>代表專題</h2>
+              <p className="eyebrow">FEATURED SECTIONS</p>
+              <h2>特設亮點</h2>
             </div>
-            <Button variant="outline" onClick={() => onNavigate("projects")}>
-              查看全部作品
+            <Button variant="outline" onClick={() => onNavigate("characters")}>
+              查看角色介紹
             </Button>
           </div>
           <div className="card-grid card-grid-3">
@@ -418,16 +417,16 @@ function HomePage({ onNavigate, onOpenMenu }: { onNavigate: (page: PageKey) => v
   );
 }
 
-function ProjectsPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
+function CharactersPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
   return (
     <div className="page page-light">
       <PatternBackground />
       <div className="page-shell">
         <section className="container single-column">
-          <Badge>Project archive</Badge>
-          <h1 className="page-title">專題作品頁</h1>
+          <Badge>Character archive</Badge>
+          <h1 className="page-title">角色介紹</h1>
           <p className="page-copy">
-            這一頁把網站視覺、流程體驗、資料表現與互動功能拆成明確專案項目，讓人能快速理解你擅長的是哪一類問題。
+            這一頁以官方特設站的方式介紹主要角色，從代表印象、定位與情緒語氣切入，讓第一次接觸的人也能快速抓到各角色魅力。
           </p>
 
           <div className="card-grid card-grid-4">
@@ -451,12 +450,12 @@ function ProjectsPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
           <div className="split-feature">
             <div>
               <p className="eyebrow">NEXT DESTINATION</p>
-              <h2>其中一個代表作品，就是這個角色排單喊單網站</h2>
+              <h2>角色只是入口，真正吸引人停留的是背後的月夜世界觀</h2>
               <p>
-                這個喊單網站不是單純商品頁，而是包含角色固位、盲盒拆分、購物車保留、管理員確認、付款與物流的完整系統案例。
+                當角色形象建立起來後，下一頁會把《超時空輝耀姬》的時空背景、力量來源與月夜傳說整理成更完整的官方設定導覽。
               </p>
               <div className="button-row">
-                <Button onClick={() => onNavigate("proxy")}>進入喊單網站</Button>
+                <Button onClick={() => onNavigate("story")}>前往世界觀</Button>
                 <Button variant="outline" onClick={() => onNavigate("home")}>
                   回首頁
                 </Button>
@@ -475,7 +474,7 @@ function ProjectsPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
   );
 }
 
-function ProxyPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
+function StoryPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
   return (
     <div className="page page-dark">
       <PatternBackground dark />
@@ -486,22 +485,22 @@ function ProxyPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <Badge dark>Order system portal</Badge>
-            <p className="eyebrow eyebrow-dark section-space">LUNAR ORDER SYSTEM / ROLE QUEUE / SPECIAL SITE</p>
+            <Badge dark>World setting</Badge>
+            <p className="eyebrow eyebrow-dark section-space">MOON CHRONICLE / OFFICIAL LORE / SPECIAL SITE</p>
             <h1 className="hero-title hero-title-dark">
-              月夜主題的
-              <span>喊單網站</span>
+              超時空輝耀姬的
+              <span>月夜世界觀</span>
             </h1>
             <p className="hero-copy hero-copy-dark">
-              這個入口下面不是靜態示意，而是角色排單、盲盒拆分、會員送單、管理員確認、付款與物流整合在一起的站內系統。外面的個人頁先保留，真正的工作流都收在這裡。
+              這裡整理的是《超時空輝耀姬》的核心設定：時空裂隙、月夜觀測、輝耀能量與角色之間的關係。整頁保留官方特設站的深色儀式感，也讓設定資訊讀起來更像正式企劃資料。
             </p>
             <div className="button-row">
-              <Button dark onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-                進入站內系統
+              <Button dark onClick={() => onNavigate("support")}>
+                查看應援企劃
                 <ChevronRight size={16} />
               </Button>
               <Button variant="outline" dark onClick={() => onNavigate("home")}>
-                回個人首頁
+                回首頁
               </Button>
             </div>
           </motion.div>
@@ -512,7 +511,30 @@ function ProxyPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
             transition={{ duration: 0.85, delay: 0.08 }}
             className="portal-panel"
           >
-            <OrderPortal />
+            <div className="soft-card large-card">
+              <Badge dark>Chronicle overview</Badge>
+              <h2 className="page-title">世界觀總覽</h2>
+              <p className="page-copy hero-copy-dark">
+                傳說中，當月輪與時空裂隙重疊，輝耀能量會在夜空中顯現，能回應其波動的人便成為「觀測者」。八千代、乃依、彩葉與輝耀姬等角色，皆在這樣的異象中被捲入同一段命運。
+              </p>
+              <div className="card-grid card-grid-3">
+                <article className="soft-card soft-card-compact">
+                  <span className="card-index">01</span>
+                  <h3>時空裂隙</h3>
+                  <p>通往不同時間層的裂縫，既是災厄來源，也是故事中所有異變與相遇的起點。</p>
+                </article>
+                <article className="soft-card soft-card-compact">
+                  <span className="card-index">02</span>
+                  <h3>輝耀能量</h3>
+                  <p>圍繞月夜出現的核心能量，會強化記憶、情緒與戰鬥意志，也是角色力量來源。</p>
+                </article>
+                <article className="soft-card soft-card-compact">
+                  <span className="card-index">03</span>
+                  <h3>月夜觀測</h3>
+                  <p>主角群對異變進行記錄與追跡的行動，故事主線圍繞「理解異變」與「守住現世」展開。</p>
+                </article>
+              </div>
+            </div>
           </motion.div>
         </section>
       </div>
@@ -520,25 +542,31 @@ function ProxyPage({ onNavigate }: { onNavigate: (page: PageKey) => void }) {
   );
 }
 
-function AboutPage() {
+function SupportPage() {
   return (
     <div className="page page-light">
       <PatternBackground />
       <div className="page-shell">
         <section className="container about-grid">
           <div className="soft-card large-card">
-            <Badge>About & contact</Badge>
-            <h1 className="page-title">關於我</h1>
+            <Badge>Support project</Badge>
+            <h1 className="page-title">應援企劃</h1>
             <p className="page-copy">
-              我目前是數學系學生，喜歡把原本偏雜亂的資訊或流程重新整理成看得懂、用得順的網站。這份站點就是把這個方向具體展示出來。
+              這一頁保留粉絲應援企劃的元素：紀念主題、收藏導覽、限定展示與活動預告。整體仍維持官方特設站語言，但讓內容多一點參與感與收藏感。
             </p>
             <div className="stack-list">
-              {focusCards.map((item) => (
-                <article key={item.title} className="inner-card">
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </article>
-              ))}
+              <article className="inner-card">
+                <h3>月夜紀念企劃</h3>
+                <p>以角色生日、劇情節點與季節主題規劃紀念頁，搭配專屬標語、視覺配色與限定圖像欄位。</p>
+              </article>
+              <article className="inner-card">
+                <h3>收藏展示牆</h3>
+                <p>預留插畫、壓克力、徽章、票卡與設定視覺的展示區，讓網站同時具備圖輯收藏與主題整理功能。</p>
+              </article>
+              <article className="inner-card">
+                <h3>特典與活動情報</h3>
+                <p>可持續更新應援活動、線上企劃、展覽參戰紀錄與主題周邊預告，保留粉絲反覆回訪的理由。</p>
+              </article>
             </div>
           </div>
 
@@ -546,26 +574,26 @@ function AboutPage() {
             <article className="soft-card">
               <div className="icon-line">
                 <GraduationCap size={18} />
-                <span>Current Focus</span>
+                <span>Official Feature</span>
               </div>
-              <h2>把功能頁做得更有故事感</h2>
+              <h2>用官方頁面包住應援情緒</h2>
               <p>
-                我不是只想做出一頁能用的表單，而是希望從版面、導覽、內容安排到互動流程都更像一個完整的網站體驗。
+                這一版不是單純粉絲頁，而是把應援企劃收進官方特設站框架裡：視覺先建立世界觀，企劃內容再延伸角色魅力與收藏動機。
               </p>
             </article>
             <article className="contact-card">
               <div className="icon-line icon-line-light">
                 <Mail size={18} />
-                <span>Contact</span>
+                <span>Project notes</span>
               </div>
-              <h2>聯絡方式</h2>
-              <p>如果你想看更多作品、討論網站重構，或把這個方向延伸成實際服務網站，可以直接聯絡我。</p>
-              <a href="mailto:49125466easongo@gmail.com" className="contact-link">
-                49125466easongo@gmail.com
+              <h2>推薦後續延伸</h2>
+              <p>如果之後想再擴充，可以加入角色專屬子頁、畫廊燈箱、主題 BGM、更新日誌與活動倒數，讓整站更像正式的長期企劃網站。</p>
+              <a href="#characters" className="contact-link">
+                前往角色介紹
                 <ExternalLink size={16} />
               </a>
-              <a href="https://github.com/LegendMMM" target="_blank" rel="noreferrer" className="contact-link">
-                GitHub / LegendMMM
+              <a href="#story" className="contact-link">
+                前往世界觀
                 <ExternalLink size={16} />
               </a>
             </article>
@@ -620,7 +648,7 @@ export default function App() {
               >
                 <Sparkles size={28} />
               </motion.div>
-              <p>LOADING PERSONAL PORTAL</p>
+              <p>LOADING CHRONO RADIANCE</p>
               <div className="loading-bar">
                 <motion.div
                   className="loading-progress"
@@ -651,13 +679,13 @@ export default function App() {
           transition={{ duration: 0.35 }}
         >
           {activePage === "home" ? <HomePage onNavigate={setActivePage} onOpenMenu={() => setMenuOpen(true)} /> : null}
-          {activePage === "projects" ? <ProjectsPage onNavigate={setActivePage} /> : null}
-          {activePage === "proxy" ? <ProxyPage onNavigate={setActivePage} /> : null}
-          {activePage === "about" ? <AboutPage /> : null}
+          {activePage === "characters" ? <CharactersPage onNavigate={setActivePage} /> : null}
+          {activePage === "story" ? <StoryPage onNavigate={setActivePage} /> : null}
+          {activePage === "support" ? <SupportPage /> : null}
         </motion.div>
       </AnimatePresence>
 
-      <div className={activePage === "proxy" ? "page-indicator page-indicator-dark" : "page-indicator"}>
+      <div className={activePage === "support" || activePage === "story" ? "page-indicator page-indicator-dark" : "page-indicator"}>
         CURRENT PAGE · {activeLabel}
       </div>
     </div>
